@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  options,
+  ...
+}:
 
 {
   imports = [
@@ -114,10 +119,58 @@
   users.defaultUserShell = pkgs.zsh;
 
   programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = with pkgs; [
-    # Add any missing dynamic libraries for unpackaged programs
-    # here, NOT in environment.systemPackages
-  ];
+  programs.nix-ld.libraries =
+    options.programs.nix-ld.libraries.default
+    ++ (with pkgs; [
+      # Add any missing dynamic libraries for unpackaged programs
+      # here, NOT in environment.systemPackages
+      # core
+      glib
+      nspr
+      nss
+      dbus
+      expat
+      cups
+      alsa-lib
+      libuuid
+      libsecret
+      libnotify
+      libxkbcommon
+
+      # GTK / accessibility / text
+      gtk3
+      atk
+      at-spi2-atk
+      at-spi2-core
+      pango
+      cairo
+      gdk-pixbuf
+      fontconfig
+      freetype
+
+      # graphics
+      libdrm
+      libgbm
+      mesa
+      libGL
+      libva
+      vulkan-loader
+
+      # X11
+      libx11
+      libxcb
+      libxcomposite
+      libxcursor
+      libxdamage
+      libxext
+      libxfixes
+      libxi
+      libxrandr
+      libxrender
+      libxscrnsaver
+      libxtst
+      libxshmfence
+    ]);
 
   # Services
   services.flatpak.enable = true;
