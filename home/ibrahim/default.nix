@@ -147,6 +147,15 @@
     };
   };
 
+  programs.antigravity-cli = {
+    enable = true;
+    package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli;
+
+    settings = {
+      colorScheme = "dark";
+    };
+  };
+
   services.flameshot = {
     enable = true;
 
