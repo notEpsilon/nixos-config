@@ -137,6 +137,7 @@
       libsecret
       libnotify
       libxkbcommon
+      wayland
 
       # GTK / accessibility / text
       gtk3
