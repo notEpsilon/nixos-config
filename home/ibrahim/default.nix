@@ -131,6 +131,7 @@
   programs.claude-code = {
     enable = true;
     package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
+    mutableSettings = true;
 
     settings = {
       theme = "dark";
@@ -163,7 +164,7 @@
 
     settings = {
       General = {
-        useGrimAdapter = true;
+        # useGrimAdapter = true;
         savePath = "${config.home.homeDirectory}/Pictures/Screenshots";
       };
     };
