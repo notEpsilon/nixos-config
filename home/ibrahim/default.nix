@@ -44,6 +44,7 @@
     cargo
     nodejs
     tree-sitter
+    python3
   ];
 
   programs.direnv.enable = true;
