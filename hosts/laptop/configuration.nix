@@ -81,6 +81,7 @@
     mako
     gnumake
     pavucontrol
+    inlyne
   ];
 
   # Desktop
@@ -172,6 +173,16 @@
       libxscrnsaver
       libxtst
       libxshmfence
+
+      # Other
+      fribidi
+      harfbuzz
+      libgpg-error
+      e2fsprogs
+      glib-networking
+      gnutls
+      gmp
+      webkitgtk_4_1
     ]);
 
   # Services
@@ -182,6 +193,11 @@
   security.pam.services.login.enableGnomeKeyring = true;
 
   virtualisation.docker.enable = true;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 
   system.stateVersion = "26.05";
 }
