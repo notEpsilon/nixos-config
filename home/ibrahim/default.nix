@@ -159,6 +159,17 @@
     };
   };
 
+  programs.codex = {
+    enable = true;
+    package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+
+    mutableSettings = true;
+
+    settings = {
+      model = "gpt-6.3-astra";
+    };
+  };
+
   services.flameshot = {
     enable = true;
 
